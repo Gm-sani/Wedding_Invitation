@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Minimal global base. Each page styles itself with its own prefixed stylesheet. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:#150912}
+body{min-height:100vh;background:#150912;color:#F8F1E5;font-family:var(--serif),serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit}
+
+/* error / not-found pages */
+.page-state{min-height:100svh;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;text-align:center;background:linear-gradient(180deg,#150912,#241024)}
+.page-state h1{font-family:var(--script),cursive;font-weight:400;font-size:clamp(2.4rem,10vw,3.6rem);color:#C9A45C}
+.page-state p{max-width:26rem;font-style:italic;font-size:1.2rem;line-height:1.6;color:#E8D6AD}
+.page-state a,.page-state button{display:inline-block;margin-top:8px;padding:.7rem 1.5rem;border:1px solid #C9A45C;border-radius:999px;background:none;color:#F8F1E5;font-family:var(--display),serif;font-size:.95rem;text-decoration:none;cursor:pointer}
+
+/* page-transition curtain (see components/shared/RouteVeil.jsx) */
+.route-veil{position:fixed;inset:0;z-index:200;display:grid;place-items:center;visibility:hidden}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}

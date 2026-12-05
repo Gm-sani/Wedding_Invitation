@@ -1,0 +1,41 @@
+/* Shared envelope stage (ev- prefix). Colours come from the --t-* theme variables. */
+
+/* ---------- envelope stage ---------- */
+.ev-stage{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,5vh,40px);padding:20px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,var(--t-base),var(--t-deep) 72%)}
+.ev-intro,.ev-float,.ev-hint{position:relative;z-index:2}
+.ev-intro{text-align:center}
+.ev-intro__ar{font-family:var(--arabic),serif;font-size:clamp(2rem,8vw,2.8rem);line-height:1.5;color:var(--t-accent)}
+.ev-intro__line{font-style:italic;font-size:clamp(1.1rem,4vw,1.35rem);color:var(--t-champagne)}
+.ev-hint{font-style:italic;color:var(--t-champagne);opacity:.85}
+.ev-burst{position:absolute;left:50%;top:50%;width:60vmin;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#FFF1C9,rgba(233,162,59,.4) 40%,transparent 70%);opacity:0;pointer-events:none;z-index:1}
+
+.ev-env{position:relative;display:block;width:min(88vw,520px);aspect-ratio:1.45;padding:0;border:0;background:none;cursor:pointer;perspective:1200px;-webkit-tap-highlight-color:transparent}
+.ev-env:focus-visible{outline:2px solid var(--t-gold);outline-offset:10px}
+.ev-env>span,.ev-env>svg{position:absolute;display:block}
+.ev-env__back{inset:0;border-radius:6px;background:linear-gradient(160deg,var(--t-base),var(--t-deep));box-shadow:0 34px 60px rgba(0,0,0,.55),0 0 0 1px rgba(201,164,92,.6)}
+.ev-card{left:7%;right:7%;top:9%;bottom:12%;z-index:2;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--t-cream);color:var(--t-base);border-radius:3px;box-shadow:inset 0 0 0 5px var(--t-cream),inset 0 0 0 6px #C9A45C}
+.ev-card__ar{font-family:var(--arabic),serif;font-size:clamp(1.4rem,6vw,2.2rem);line-height:1.5}
+.ev-card__names{font-family:var(--script),cursive;font-size:clamp(1.4rem,6vw,2.1rem);color:#8A5A0E}
+.ev-env__front{inset:0;z-index:3;border-radius:6px;background:linear-gradient(180deg,var(--t-base),var(--t-deep));background:linear-gradient(180deg,color-mix(in srgb,var(--t-base) 86%,#fff),var(--t-deep));clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.ev-env__lines{inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.ev-flap{left:0;right:0;top:0;height:54%;z-index:5;transform-origin:50% 0;transform-style:preserve-3d}
+.ev-flap__face{position:absolute;inset:0;display:block;clip-path:polygon(0 0,100% 0,50% 100%);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ev-flap__face--front{background:linear-gradient(180deg,var(--t-base),var(--t-deep));background:linear-gradient(180deg,color-mix(in srgb,var(--t-base) 80%,#fff),color-mix(in srgb,var(--t-base) 92%,#000))}
+.ev-flap__face--front svg{position:absolute;inset:0;width:100%;height:100%}
+.ev-flap__face--back{background:linear-gradient(0deg,var(--t-base),var(--t-deep));transform:rotateX(180deg)}
+.ev-seal{left:50%;top:54%;translate:-50% -50%;z-index:6;width:19%;aspect-ratio:1;border-radius:50%;display:grid!important;place-items:center;
+  background:radial-gradient(circle at 34% 28%,#F6D58A,#C9A45C 55%,#8F6B25);color:#6B4A12;font-family:var(--script),cursive;font-size:clamp(1rem,4.6vw,1.7rem);
+  box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.18),inset 0 -4px 8px rgba(0,0,0,.25);animation:ev-pulse 2.6s ease-in-out infinite}
+@keyframes ev-pulse{0%,100%{box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.18),inset 0 -4px 8px rgba(0,0,0,.25),0 0 0 0 rgba(233,162,59,.45)}50%{box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.18),inset 0 -4px 8px rgba(0,0,0,.25),0 0 0 14px rgba(233,162,59,0)}}
+
+
+/* velvet curtains (Barat) */
+.ev-stage--curtains{background:none}
+.ev-curtain{position:absolute;top:0;bottom:0;width:50.4%;z-index:0;
+  background:repeating-linear-gradient(90deg,var(--t-deep) 0 18px,var(--t-base) 38px,var(--t-deep) 58px);box-shadow:inset 0 0 80px rgba(0,0,0,.6)}
+.ev-curtain--l{left:0;border-right:2px solid var(--t-gold)}
+.ev-curtain--r{right:0;border-left:2px solid var(--t-gold)}
+
+/* 3D mode: the real Three.js canvas draws the envelope; the HTML button stays as the click / keyboard target */
+.ev-stage--3d .ev-env>*{visibility:hidden}
